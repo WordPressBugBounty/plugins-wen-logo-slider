@@ -16,12 +16,12 @@
  * Plugin Name:       WEN Logo Slider
  * Plugin URI:        https://wordpress.org/plugins/wen-logo-slider/
  * Description:       Responsive logo slider for WordPress sites.
- * Version:           3.6
+ * Version:           3.7
  * Author:            WEN Solutions
  * Author URI:        http://wensolutions.com/
  * Requires at least: 4.7
  * Requires PHP:      5.6.2
- * Tested up to:      7.0
+ * Tested up to:      7.1
  * License:           GPL-2.0+
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
  * Text Domain:       wen-logo-slider

@@ -1099,76 +1099,8 @@ class WEN_Logo_Slider_Admin
 			</div>
 		</div>
 
-		<?php do_action('wen_logo_slider_after_setting_fields', $settings_args); ?>
+		<?php do_action('wen_logo_slider_after_setting_fields', $settings_args);
 
-<?php
-		$output = ob_get_clean();
-
-		// For admin forms, just echo as-is
-		// $settings_allowed_tags = array(
-		// 	"style" => array(),
-		// 	"div"  => array(
-		// 		"class"  => true,
-		// 		"id"     => true,
-		// 		"style"  => array(),
-		// 	),
-		// 	"input" => array(
-		// 		'type'	=> true,
-		// 		'id'	=> true,
-		// 		'name'	=> true,
-		// 		'checked'	=> true,
-		// 		'value' => true,
-		// 		'min' => true,
-		// 		'max' => true,
-		// 	),
-		// 	"label" => array(
-		// 		'class'  => true,
-		// 	),
-		// 	"span" => array(
-		// 		'class'  => true,
-		// 	),
-		// 	"select" => array(
-		// 		'name'  => true,
-		// 		'id'  => true,
-		// 		'class'  => true,
-		// 	),
-		// 	'option' => array(
-		// 		'value'  => true,
-		// 		'data-img-src'  => true,
-		// 		'selected'  => true,
-		// 	),
-		// 	"strong" => array(),
-		// 	"p" => array(
-		// 		'class'  => true,
-		// 	),
-		// 	"h1" => array(
-		// 		'class'  => true,
-		// 	),
-		// 	"h2" => array(
-		// 		'class'  => true,
-		// 	),
-		// 	"h3" => array(
-		// 		'class'  => true,
-		// 	),
-		// 	"h4" => array(
-		// 		'class'  => true,
-		// 	),
-		// 	"h5" => array(
-		// 		'class'  => true,
-		// 	),
-		// 	"h6" => array(
-		// 		'class'  => true,
-		// 	),
-		// 	"a" => array(
-		// 		'href'  => true,
-		// 	),
-		// 	"i" => array(
-		// 		'class'  => true,
-		// 	),
-
-		// );
-		echo $output;
-		// echo wp_kses($output, $settings_allowed_tags);
 	}
 
 	function settings_default_args()

@@ -3,9 +3,9 @@ Contributors: WEN Solutions
 Donate link: http://wensolutions.com
 Tags: carousel, logo, slider, image carousel, logo carousel, logo showcase, logo slide, logo slide show, logo slider, logo slideshow, responsive,
 Requires at least: 4.7
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 5.6.2
-Stable tag: 3.6
+Stable tag: 3.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,10 @@ Nice, make a post on the [Support Forum](http://wordpress.org/support/plugin/wen
 2. Display slider in front-end
 
 == Changelog ==
+
+= 3.7 - Sept 18 2026 =
+* Fixed a security issue by adding required escaping for missing variables.
+* Compatibility testing with WordPress version 7.1.
 
 = 3.6 - Apr 05 2026 =
 * Fix: missing_direct_file_access_protection
