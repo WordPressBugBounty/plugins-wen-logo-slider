@@ -65,8 +65,10 @@ class WEN_Logo_Slider_Shortcode
       ?>
       <div class="wls-wrap">
         <span class="arrow-img" style="display:none"><?php echo (isset($settings['navigation_type'])) ? esc_html($settings['navigation_type']) : 'arrows' ?></span>
-        <?php if (isset($slider_settings['show_title']) && $slider_settings['show_title'] === '1' && isset($slider_settings['heading_size'])): ?>
-          <<?php echo esc_attr($slider_settings['heading_size']); ?> class="wen-logo-slider-title"><?php echo esc_html(get_post(esc_attr($atts['id']))->post_title); ?></<?php echo esc_attr($slider_settings['heading_size']); ?>>
+        <?php if (isset($slider_settings['show_title']) && $slider_settings['show_title'] === '1' && isset($slider_settings['heading_size'])):
+          $heading_tag = in_array($slider_settings['heading_size'], array('h1', 'h2', 'h3', 'h4', 'h5', 'h6'), true) ? $slider_settings['heading_size'] : 'h3';
+        ?>
+          <<?php echo esc_html($heading_tag); ?> class="wen-logo-slider-title"><?php echo esc_html(get_post(absint($atts['id']))->post_title); ?></<?php echo esc_html($heading_tag); ?>>
         <?php endif; ?>
         <?php do_action('wen_logo_slider_before_slides', $atts['id']); ?>
         <div id="<?php echo esc_attr($slider_settings['random_id']); ?>" class="<?php echo esc_attr(apply_filters('wen_logo_slider_custom_class', '', $atts['id'])); ?>" <?php if (isset($slider_settings['direction'])) {
@@ -174,7 +176,7 @@ class WEN_Logo_Slider_Shortcode
           return this;
         };
 
-        var randomId = "<?php echo $random = $settings['random_id']; ?>";
+        var randomId = <?php echo wp_json_encode(isset($settings['random_id']) ? $settings['random_id'] : ''); ?>;
         $("#" + randomId).on('init', function(event, slick) {
           $('.wls-wrap').show();
         });
@@ -188,15 +190,15 @@ class WEN_Logo_Slider_Shortcode
         slides = slides.replace(/(\r\n|\n|\r)/gm, "");
         var lazy_load = "<?php echo (isset($settings['lazy_load']) && $settings['lazy_load'] === '1') ? 1 : 0 ?>";
         logoSlider.slick({
-          slidesToShow: <?php echo esc_attr($settings['images_per_slide']); ?>,
+          slidesToShow: <?php echo isset($settings['images_per_slide']) ? intval($settings['images_per_slide']) : 5; ?>,
           slidesToScroll: 1,
 
           <?php echo (isset($settings['scroll']) && $settings['scroll'] === 'True') ? 'infinite: true,' : 'infinite: false,';  ?>
 
           pauseOnHover: <?php echo (isset($settings['hover']) && $settings['hover'] === '1') ? 'true' : 'false'; ?>,
           variableWidth: <?php echo esc_attr(apply_filters('wen_logo_sider_enable_variable_width',  'false',  $args['id'])); ?>,
-          autoplaySpeed: <?php echo esc_attr($settings['slider_delay']) * 1000; ?>,
-          speed: <?php echo esc_attr($settings['transition_time']) * 1000; ?>,
+          autoplaySpeed: <?php echo (isset($settings['slider_delay']) ? intval($settings['slider_delay']) : 4) * 1000; ?>,
+          speed: <?php echo (isset($settings['transition_time']) ? intval($settings['transition_time']) : 1) * 1000; ?>,
 
           <?php echo (isset($settings['lazy_load']) && $settings['lazy_load'] === '1') ? "lazyLoad: 'ondemand'," : ""; ?>
 
@@ -271,10 +273,10 @@ class WEN_Logo_Slider_Shortcode
           <?php if (isset($settings['wls_enable_mobile_resolution']) && $settings['wls_enable_mobile_resolution'] === '1'): ?>
             responsive: [
               <?php foreach ($settings['res'] as $k => $v): ?> {
-                  breakpoint: <?php echo esc_attr(str_replace("_", "", $k)) ?>,
+                  breakpoint: <?php echo intval(str_replace("_", "", $k)) ?>,
                   settings: {
-                    slidesToShow: <?php echo esc_attr($v); ?>,
-                    slidesToScroll: <?php echo esc_attr($v); ?>,
+                    slidesToShow: <?php echo intval($v); ?>,
+                    slidesToScroll: <?php echo intval($v); ?>,
                   }
                 },
               <?php endforeach; ?>
@@ -328,6 +330,10 @@ class WEN_Logo_Slider_Shortcode
 <?php
     $output = ob_get_contents();
     ob_end_clean();
+    // Collapse blank lines so that if the shortcode output is passed through
+    // wpautop (e.g. in some page/theme setups) it cannot inject <p>/<br> tags
+    // into the inline <script>, which would break the slider initialization.
+    $output = preg_replace( "/\n\s*\n/", "\n", $output );
     return $output;
   }
 }

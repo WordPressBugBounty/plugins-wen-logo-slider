@@ -143,7 +143,7 @@ select#wen_logo_slider_settings[navigation_type] option[value="type-vii"] { back
 .ws_settings p>label.title, .ws_settings div>label.title{display: inline-block; margin-right: 10px;width: 174px;vertical-align: top;}
 .ws_settings p >span{font-size: 12px; margin-left: 10px;}
 
-.ws_settings input[type='number']{width: 50px;}
+.ws_settings input[type='number']{width: 70px;}
 .ws_settings input.wls-resolutions{width: 108px}
 .ws-breakpoints{display: inline-block;}
 .ws-breakpoint{float: left;}

@@ -375,7 +375,7 @@ class WEN_Logo_Slider_Admin
 		if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
 
 		// if our nonce isn't there, or we can't verify it, bail
-		if (!isset($_POST['ws_logo_slider_settings_nonce_field']) || !wp_verify_nonce($_POST['ws_logo_slider_settings_nonce_field'], 'ws_logo_slider_settings_nonce_action'))
+		if (!isset($_POST['ws_logo_slider_settings_nonce_field']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['ws_logo_slider_settings_nonce_field'])), 'ws_logo_slider_settings_nonce_action'))
 			return $post_id;
 
 		// if our current user can't edit this post, bail
@@ -383,28 +383,44 @@ class WEN_Logo_Slider_Admin
 			return $post_id;
 
 		$refined_settings = array();
-		if (! empty($_POST['wen_logo_slider_settings'])) {
-			foreach ($_POST['wen_logo_slider_settings'] as $key => $value) {
-				$refined_settings[$key] = $value;
+		if (! empty($_POST['wen_logo_slider_settings']) && is_array($_POST['wen_logo_slider_settings'])) {
+			$raw_settings          = wp_unslash($_POST['wen_logo_slider_settings']); // phpcs:ignore WordPress.Security.ValidatedSanitization.InputNotSanitized -- Each key is sanitized by type below.
+			$allowed_heading_sizes = array_keys($this->get_heading_size());
+
+			foreach ($raw_settings as $key => $value) {
 				switch ($key) {
 					case 'slider_delay':
-						if (intval($value) < 1) {
-							$refined_settings[$key] = 4;
-						}
+						$delay                    = intval($value);
+						$refined_settings[$key] = ($delay < 1 || $delay > 20) ? 4 : $delay;
 						break;
 					case 'transition_time':
-						if (intval($value) < 1) {
-							$refined_settings[$key] = 1;
-						}
+						$time                     = intval($value);
+						$refined_settings[$key] = ($time < 1 || $time > 9) ? 1 : $time;
 						break;
 					case 'images_per_slide':
-						if (intval($value) < 1 || intval($value) > 9) {
-							$refined_settings[$key] = 5;
-						}
+						$per                      = intval($value);
+						$refined_settings[$key] = ($per < 1 || $per > 9) ? 5 : $per;
 						break;
-
+					case 'heading_size':
+						// Tag-name sink in the shortcode: restrict to a known-good allowlist.
+						$refined_settings[$key] = in_array($value, $allowed_heading_sizes, true) ? $value : 'h3';
+						break;
+					case 'res':
+						// Breakpoint keys and slide counts are echoed into a JS object literal: force integers.
+						$clean_res = array();
+						if (is_array($value)) {
+							foreach ($value as $res_key => $res_value) {
+								$breakpoint = intval(str_replace('_', '', $res_key));
+								if ($breakpoint < 1) {
+									continue;
+								}
+								$clean_res['_' . $breakpoint] = min(9, max(1, intval($res_value)));
+							}
+						}
+						$refined_settings[$key] = $clean_res;
+						break;
 					default:
-						$refined_settings[$key] = $value;
+						$refined_settings[$key] = is_array($value) ? array_map('sanitize_text_field', $value) : sanitize_text_field($value);
 						break;
 				}
 			}
